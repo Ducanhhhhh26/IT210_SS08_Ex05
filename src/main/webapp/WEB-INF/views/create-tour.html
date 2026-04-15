@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tạo mới Tour Du lịch</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: inline-block; width: 150px; }
+        input[type="text"], input[type="number"], input[type="date"] {
+            padding: 5px;
+            width: 200px;
+        }
+        .error-message {
+            color: red;
+            font-size: 0.9em;
+            margin-left: 150px;
+            display: block;
+            margin-top: 5px;
+        }
+        .submit-btn {
+            margin-left: 150px;
+            padding: 8px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .submit-btn:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+
+    <h2>Tạo mới Tour Du lịch - VietTravel</h2>
+
+    <form th:action="@{/tours/create}" th:object="${tourDto}" method="POST">
+
+        <div class="form-group">
+            <label for="tourCode">Mã Tour:</label>
+            <input type="text" id="tourCode" th:field="*{tourCode}" placeholder="VD: VN_12345" />
+            <span class="error-message" th:if="${#fields.hasErrors('tourCode')}" th:errors="*{tourCode}"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="adultPrice">Giá Người Lớn:</label>
+            <input type="number" id="adultPrice" th:field="*{adultPrice}" step="0.01"/>
+            <span class="error-message" th:if="${#fields.hasErrors('adultPrice')}" th:errors="*{adultPrice}"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="childPrice">Giá Trẻ Em:</label>
+            <input type="number" id="childPrice" th:field="*{childPrice}" step="0.01"/>
+            <span class="error-message" th:if="${#fields.hasErrors('childPrice')}" th:errors="*{childPrice}"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="startDate">Ngày Khởi Hành:</label>
+            <input type="date" id="startDate" th:field="*{startDate}"/>
+            <span class="error-message" th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="endDate">Ngày Kết Thúc:</label>
+            <input type="date" id="endDate" th:field="*{endDate}"/>
+            <span class="error-message" th:if="${#fields.hasErrors('endDate')}" th:errors="*{endDate}"></span>
+        </div>
+
+        <button type="submit" class="submit-btn">Khởi Tạo Tour</button>
+    </form>
+
+</body>
+</html>
